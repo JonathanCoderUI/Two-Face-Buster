@@ -2,6 +2,8 @@
 
 # Pemilik: Detektif.
 
+import pytest
+
 from scripts import evaluasi_situs_uji as evaluasi
 from siluman import db
 
@@ -21,11 +23,11 @@ def test_hitung_matriks_empat_kemungkinan():
 
 def test_precision_dan_recall():
     matriks = {"tp": 8, "fp": 2, "fn": 2, "tn": 8}
-    assert abs(evaluasi.hitung_precision(matriks) - 0.8) < 0.001
-    assert abs(evaluasi.hitung_recall(matriks) - 0.8) < 0.001
+    assert evaluasi.hitung_precision(matriks) == pytest.approx(0.8)
+    assert evaluasi.hitung_recall(matriks) == pytest.approx(0.8)
     matriks = {"tp": 3, "fp": 0, "fn": 1, "tn": 10}
     assert evaluasi.hitung_precision(matriks) == 1.0
-    assert abs(evaluasi.hitung_recall(matriks) - 0.75) < 0.001
+    assert evaluasi.hitung_recall(matriks) == pytest.approx(0.75)
 
 
 def test_pembagi_nol_tidak_error():

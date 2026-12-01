@@ -7,20 +7,26 @@ from siluman import config, db
 from siluman.crawler import host_dari, situs_sama
 
 
+def permintaan_diizinkan(url_halaman, url_permintaan):
+    """Kembalikan True kalau permintaan boleh dikirim saat memotret url_halaman."""
+    # data: URLs are decoded in the browser itself and never reach another server.
+    if url_permintaan.startswith("data:"):
+        return True
+    if situs_sama(host_dari(url_permintaan), host_dari(url_halaman)):
+        return True
+    return False
+
+
 async def tangkap(browser, url, persona, lokasi_file):
-    """Simpan tangkapan layar satu URL sebagai satu persona. Kembalikan True jika berhasil."""
+    """Simpan tangkapan layar satu URL sebagai satu persona dan kembalikan True kalau berhasil."""
     konteks = await browser.new_context(
         user_agent=config.PERSONA[persona]["User-Agent"],
         viewport={"width": 1280, "height": 800},
     )
     halaman = await konteks.new_page()
-    host = host_dari(url)
 
     async def saring(route):
-        url_permintaan = route.request.url
-        if url_permintaan.startswith("data:") or situs_sama(
-            host_dari(url_permintaan), host
-        ):
+        if permintaan_diizinkan(url, route.request.url):
             await route.continue_()
         else:
             await route.abort()
@@ -50,9 +56,14 @@ async def kumpulkan_bukti(daftar_url, folder="bukti"):
                     lokasi_file = os.path.join(folder_url, f"{persona}.png")
                     if await tangkap(browser, url, persona, lokasi_file):
                         jumlah_berhasil += 1
-                if jumlah_berhasil > 0:
+                if jumlah_berhasil == 2:
                     print("Bukti tersimpan:", folder_url)
+                elif jumlah_berhasil == 1:
+                    print("Bukti tidak lengkap (hanya satu persona):", folder_url)
                 else:
-                    print("Gagal mengambil bukti:", folder_url)
+                    print("Gagal mengambil bukti:", url)
+                    # Leave no empty folder behind, but never delete files from an earlier run.
+                    if len(os.listdir(folder_url)) == 0:
+                        os.rmdir(folder_url)
         finally:
             await browser.close()

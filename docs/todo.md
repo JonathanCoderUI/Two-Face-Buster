@@ -114,7 +114,7 @@ Rujukan: Panduan hlm. 16–21.
 
 ### Di luar repo
 
-- [ ] **Mg 1:** 100–300 domain awal satu provinsi beserta kontak resmi, di `data/domains.csv` (tidak di-commit)
+- [ ] **Mg 1:** data/urls_asli.csv (nasional, kontak menyusul)
 
 ---
 

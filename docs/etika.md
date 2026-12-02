@@ -3,14 +3,39 @@
 <!-- Pemilik: Penjelajah. -->
 
 ## Aturan
-<!-- TODO 1: Jeda minimal 1 detik per domain, robots.txt dipatuhi, hanya halaman publik,
-redirect ke situs lain tidak dikunjungi, temuan dilaporkan diam-diam lewat kontak resmi. -->
+
+- Hanya domain `.sch.id`, `.ac.id`, dan `.go.id`. Alamat IP mentah tidak dipindai.
+- Jeda minimal 1 detik per domain dan tidak dikurangi. `robots.txt` dipatuhi.
+- Hanya halaman publik: tanpa login, tanpa mengisi formulir, tanpa menebak path tersembunyi.
+- Redirect ke situs di luar domain target dicatat tetapi tidak dikunjungi.
+- Tautan yang dicurigai tidak dibuka di browser pribadi. Yang dicatat hanya host-nya, lalu crawler yang memeriksanya.
+- Scan dilakukan dari koneksi biasa, tanpa VPN. Kalau situs memblokir, scan ke situs itu dihentikan dan dicatat di bawah, bukan diakali dengan ganti IP.
+- Daftar URL asli (`data/urls_asli.csv`) dan hasil scan (`data/siluman.db`) tidak masuk repo publik. Keduanya dibagikan ke tim lewat jalur privat.
+- Temuan dilaporkan secara diam-diam ke kontak resmi pengelola situs dan tidak dipublikasikan sebelum mereka sempat menindaklanjuti.
 
 ## Persetujuan tim
-<!-- TODO 2: Tanggal dan nama ketiga anggota yang sudah membaca dan menyetujui aturan ini. -->
+
+<!-- TODO: isi tanggal dan nama ketiga anggota setelah semua membaca. -->
+
+| Nama | Tanggal setuju |
+| --- | --- |
+| | |
+| | |
+| | |
 
 ## Arahan dosen
-<!-- TODO 3: Tanggal, siapa yang memberi arahan, dan isi pesannya. -->
+
+Tidak ada arahan khusus.
 
 ## Catatan kejadian selama scan
-<!-- TODO 4: Situs yang lambat, error, atau adminnya protes, beserta tindakannya. -->
+
+<!-- Situs yang lambat, error, memblokir, atau adminnya protes, beserta tindakannya. -->
+
+| Tanggal | Host | Kejadian | Tindakan |
+| --- | --- | --- | --- |
+
+### Keterbatasan
+
+- Dork untuk `.sch.id` hasilnya sebagian besar alamat IP mentah, jadi dilewati. Akibatnya belum ada host judol dari `.sch.id` di sampel.
+- Daftar host judol dikumpulkan lewat dork Google, karena DuckDuckGo dan Bing memblokir pencarian ini. Pada beberapa host, halaman judolnya ada di path dalam, jadi halaman depannya bisa terlihat bersih.
+- Sampel timpang: host bersih jauh lebih banyak daripada host judol.

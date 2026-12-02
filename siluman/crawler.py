@@ -1,13 +1,23 @@
 import asyncio
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 
 import aiohttp
+from bs4 import BeautifulSoup
 
 from siluman import config, db
 
 STATUS_REDIRECT = [301, 302, 303, 307, 308]
+PORT_DEFAULT = {"http": 80, "https": 443}
+
+# Akhiran file yang bukan halaman HTML, tidak dikunjungi sebagai halaman tambahan.
+EKSTENSI_BUKAN_HALAMAN = (
+    ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".zip", ".rar",
+    ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx", ".mp3", ".mp4",
+    ".css", ".js", ".xml",
+)
 
 
 def host_dari(url):
@@ -121,10 +131,108 @@ async def baca_robots(session, url, putaran):
     return robots
 
 
+def normalisasi_link(dasar, href):
+    """Ubah href jadi URL absolut tanpa fragmen dan tanpa port default. None kalau bukan http(s) atau bukan halaman."""
+    try:
+        url, _ = urldefrag(urljoin(dasar, href.strip()))
+        bagian = urlparse(url)
+        port = bagian.port  # ValueError kalau port rusak
+    except ValueError:  # href rusak
+        return None
+    if bagian.scheme not in ("http", "https"):
+        return None
+    if bagian.path.lower().endswith(EKSTENSI_BUKAN_HALAMAN):
+        return None
+    if port != None and port == PORT_DEFAULT[bagian.scheme]:
+        host = bagian.hostname
+        if host == None:
+            return None
+        if ":" in host:  # alamat IPv6 harus diberi kurung siku
+            host = "[" + host + "]"
+        bagian = bagian._replace(netloc=host)
+        url = bagian.geturl()
+    return url
+
+
+def kunci_halaman(url):
+    """Kunci untuk mengenali halaman yang sama: host tanpa www, path tanpa garis miring akhir, dan query."""
+    bagian = urlparse(url)
+    path = bagian.path.rstrip("/") or "/"
+    return (host_dari(url), path, bagian.query)
+
+
+async def ambil_daftar_sitemap(session, alamat, putaran, kedalaman=0):
+    """URL halaman yang tercantum di sitemap. Sitemap indeks diikuti satu tingkat saja."""
+    k = await ambil(session, alamat, "browser", putaran, cek_ssl=False)
+    if k["status"] != 200 or k["html"] == None:
+        return []
+    try:
+        akar = ET.fromstring(k["html"].encode("utf-8"))
+    except ET.ParseError:
+        return []
+    lokasi = [
+        urljoin(alamat, e.text.strip()) for e in akar.iter() if e.tag.split("}")[-1] == "loc" and e.text
+    ]
+    if akar.tag.split("}")[-1] == "sitemapindex":
+        if kedalaman > 0:
+            return []
+        hasil = []
+        for anak in lokasi[: config.MAKS_SITEMAP_ANAK]:
+            hasil = hasil + await ambil_daftar_sitemap(session, anak, putaran, kedalaman + 1)
+        return hasil
+    return lokasi
+
+
+def link_internal(alamat_halaman, html):
+    """Semua href <a> di halaman ini yang sudah dinormalisasi. Filter situs dilakukan pemanggil."""
+    hasil = []
+    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        url = normalisasi_link(alamat_halaman, a["href"])
+        if url != None:
+            hasil.append(url)
+    return hasil
+
+
+async def kumpulkan_halaman(session, daftar, robots, putaran, jeda):
+    """URL yang dikunjungi satu domain: daftar awal dulu, lalu tambahan dari sitemap dan link
+    internal sampai MAKS_HALAMAN_PER_SITUS. URL dari daftar awal tidak pernah dibuang."""
+    hasil = []
+    dilihat = set()
+    for url in daftar:
+        if kunci_halaman(url) not in dilihat:
+            hasil.append(url)
+            dilihat.add(kunci_halaman(url))
+    if len(hasil) >= config.MAKS_HALAMAN_PER_SITUS:
+        return hasil
+
+    beranda = daftar[0]
+    domain = host_dari(beranda)
+    kandidat = await ambil_daftar_sitemap(session, urljoin(beranda, "/sitemap.xml"), putaran)
+    await asyncio.sleep(jeda)
+    k = await ambil(session, beranda, "browser", putaran)
+    if k["status"] == 200 and k["html"] != None:
+        dasar = k["url_akhir"] if k["url_akhir"] != None else beranda
+        kandidat = kandidat + link_internal(dasar, k["html"])
+
+    for kasar in kandidat:
+        url = normalisasi_link(beranda, kasar)
+        if url == None or kunci_halaman(url) in dilihat:
+            continue
+        if not situs_sama(host_dari(url), domain) or not robots.can_fetch("*", url):
+            continue
+        hasil.append(url)
+        dilihat.add(kunci_halaman(url))
+        if len(hasil) >= config.MAKS_HALAMAN_PER_SITUS:
+            break
+    return hasil
+
+
 async def jelajahi_domain(session, daftar, semafor, conn, putaran, jeda):
     """Semua URL milik SATU domain, berurutan dan berjeda, supaya server mereka tidak terbebani."""
     async with semafor:
         robots = await baca_robots(session, daftar[0], putaran)
+        await asyncio.sleep(jeda)
+        daftar = await kumpulkan_halaman(session, daftar, robots, putaran, jeda)
         await asyncio.sleep(jeda)
         for url in daftar:
             boleh = robots.can_fetch("*", url)

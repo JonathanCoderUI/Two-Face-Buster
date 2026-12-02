@@ -31,5 +31,9 @@ TIMEOUT_DETIK = 20
 BATAS_UKURAN = 2_000_000
 # Batas redirect berurutan di situs yang sama sebelum dianggap berputar.
 MAKS_LOMPATAN_REDIRECT = 5
+# Batas jumlah halaman yang dikunjungi per situs, termasuk URL dari daftar awal.
+MAKS_HALAMAN_PER_SITUS = 20
+# Batas jumlah sitemap anak yang dibaca dari satu sitemap indeks.
+MAKS_SITEMAP_ANAK = 5
 
 LOKASI_DB = "data/siluman.db"

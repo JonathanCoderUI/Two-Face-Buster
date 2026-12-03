@@ -1,7 +1,42 @@
-{# Pemilik: Pelapor. Templat surat Jinja2. Rujukan: Panduan hlm. 33-34. #}
-{# TODO 1: Salam kepada pengelola situs dan perkenalan tim (pakai domain, tim.nama, tanggal). #}
-{# TODO 2: Daftar halaman terdampak, waktu pemeriksaan, dan alasan yang poinnya di atas 0. #}
-{# TODO 3: Kenapa admin mungkin tidak melihat kontennya. #}
-{# TODO 4: Langkah pembersihan yang disarankan. #}
-{# TODO 5: Pernyataan bahwa tim tidak login dan tidak mengubah apa pun, serta rencana cek ulang. #}
-{# TODO 6: Penutup dengan nama dan email tim. #}
+Kepada Yth. Pengelola Situs {{ domain }},
+
+Kami {{ tim.nama }}. Dalam proyek mata kuliah, kami membuat alat yang
+memeriksa apakah situs lembaga pendidikan dan pemerintah disusupi konten judi
+online yang hanya ditampilkan ke mesin pencari. Pemeriksaan pada {{ tanggal
+}} menemukan indikasi tersebut di situs Bapak/Ibu.
+
+**Halaman yang terdampak**
+
+{% for h in temuan %}
+- {{ h.url }} (diperiksa {{ h.waktu[:16].replace("T", " ") }} UTC)
+{% for a in h.alasan %}
+{% if a.poin > 0 %}
+  - {{ a.teks }}
+{% endif %}
+{% endfor %}
+{% endfor %}
+
+**Kenapa mungkin tidak terlihat oleh Bapak/Ibu**
+
+Konten ini hanya muncul untuk robot Google atau untuk pengunjung yang datang
+dari hasil pencarian Google. Saat alamat situs diketik langsung, halaman
+tampak normal. Tangkapan layar versi pengunjung biasa dan versi Googlebot
+kami lampirkan.
+
+**Langkah pembersihan yang disarankan**
+
+1. Hapus file yang tidak dikenal di server situs.
+2. Hapus akun admin yang mencurigakan.
+3. Ganti semua password: admin situs, FTP, hosting, dan database.
+4. Perbarui semua software situs (CMS, tema, plugin).
+5. Setelah bersih, minta Google merayapi ulang halamannya lewat Google Search
+   Console.
+
+Kami tidak login, tidak mengubah apa pun, dan tidak mencoba masuk ke sistem
+Bapak/Ibu; kami hanya membuka halaman publik seperti mesin pencari. Temuan
+ini tidak kami publikasikan. Kami akan memeriksa ulang situs ini sekitar dua
+minggu lagi.
+
+Hormat kami,
+{{ tim.nama }}
+{{ tim.email }}

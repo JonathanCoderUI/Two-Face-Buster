@@ -9,7 +9,7 @@ Daftar pekerjaan untuk setiap file di repo, disusun dari *Panduan Membangun dari
 - Daftar ini hanya berisi **apa** yang harus ada, bukan **bagaimana** caranya. Cara menulisnya urusan pemilik modul.
 - File bersama (`siluman/db.py`, `main.py`, `tests/test_pipeline.py`, `requirements.txt`) baru boleh di-merge setelah disetujui dua anggota lain.
 
-**Status per 6 Desember 2026:** semua modul sudah berisi kode dan lulus tes, termasuk halaman dari `sitemap.xml` dan link internal. Yang belum: scan dan pelabelan situs asli, persetujuan etika, ekspor panduan, email resmi tim, dan video.
+**Status per 6 Desember 2026:** semua modul sudah berisi kode dan lulus tes, termasuk halaman dari `sitemap.xml` dan link internal. Scan situs asli sudah jalan dan temuannya sudah diperiksa Claude. Yang belum: konfirmasi manusia atas pemeriksaan itu, persetujuan etika, ekspor panduan, email resmi tim, dan video.
 
 | Tanggal yang tidak boleh mundur | Isi |
 | --- | --- |
@@ -71,7 +71,7 @@ Selesai kalau: alur di Panduan hlm. 37 (scan, nilai, bukti, laporan) jalan di si
 
 - [ ] `docs/ai-prompts.md`: setiap anggota menambah satu baris untuk setiap sesi AI, di hari yang sama
 - [ ] `docs/etika.md` (pemilik: Penjelajah): aturan etika, persetujuan bertiga dengan tanggal dan nama, arahan dosen (tanggal, siapa, isi pesan), catatan kejadian selama scan
-- [ ] `docs/panduan.md`: ekspor panduan teknis versi belajar
+- [ ] `docs/panduan.md`: ekspor panduan teknis versi belajar (belum diekspor; sementara berisi rujukan ke dokumen lain)
 - [x] `docs/evaluasi.md` (pemilik: Detektif, Minggu 3): catatan alarm palsu dan kandidat manual yang lolos
 
 ---
@@ -94,7 +94,7 @@ Rujukan: Panduan hlm. 16–21.
 - [x] **Mg 1:** `host_dari(url)` (host tanpa `www.`) dan `situs_sama(a, b)`. Dipakai `fitur.py`, `skor.py`, `bukti.py`, jadi perubahannya wajib dikabari
 - [x] **Mg 1:** `ambil()` untuk 1 URL dengan 3 persona: redirect di situs yang sama diikuti, redirect ke situs lain hanya dicatat di `redirect_ke`, galat dicatat di `catatan` tanpa menghentikan program
 - [x] **Mg 2:** `scan(daftar_url, conn, putaran, jeda)` async: satu tugas per domain, semaphore, jeda per domain, robots.txt, fallback sertifikat SSL kedaluwarsa, cookie tidak disimpan
-- [ ] **Mg 2:** uji coba 20 domain asli setelah arahan dosen, catat lamanya
+- [x] **Mg 2:** uji coba 20 domain asli setelah arahan dosen, catat lamanya (6 Desember: 150 domain, sekitar 8,5 menit; rincian di `docs/evaluasi.md`)
 - [ ] **Mg 4:** halaman selain beranda dari `sitemap.xml` dan link internal, maksimal 20 per situs; ukur waktu 1 vs 50 domain bersamaan
 
 ### `tests/test_crawler.py`
@@ -142,7 +142,7 @@ Rujukan: Panduan hlm. 16–21.
 - [x] **Mg 1:** `nilai_semua(conn, putaran, model=None)` → jumlah URL per label, hasil disimpan lewat `db.simpan_hasil`
 - [x] **Mg 2:** kesembilan tanda poin sesuai tabel di Panduan hlm. 26
 - [x] **Mg 2:** label `tidak_bisa_dicek` saat versi browser atau Googlebot gagal, tidak pernah `aman`
-- [ ] **Mg 3:** tinjau alarm palsu dari scan asli, setel poin dan daftar frasa lewat PR
+- [ ] **Mg 3:** tinjau alarm palsu dari scan asli, setel poin dan daftar frasa lewat PR (sudah ditinjau di `docs/evaluasi.md`; poin belum disetel)
 
 ### `siluman/classifier.py` (Minggu 4, opsional)
 

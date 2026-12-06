@@ -15,7 +15,7 @@ Precision 100% dan recall 100%. Halaman bertrik terdiri dari lima jenis (`cloak-
 
 ## Situs asli
 
-Scan pertama dijalankan 6 Desember 2026 ke `data/asli.db` putaran 1 (tidak di-commit). Skor dan label dari detektor sudah ada, tetapi verifikasi manusia belum, jadi precision belum bisa dihitung.
+Scan pertama dijalankan 6 Desember 2026 ke `data/asli.db` putaran 1 (tidak di-commit). Ke-131 halaman yang ditandai diverifikasi oleh Claude atas permintaan ketua tim, dengan membaca teks versi browser dan Googlebot serta tujuan link tersembunyi di setiap halaman. Verifikasi ini belum dikonfirmasi manusia, jadi angka precision di bawah perlu dibaca dengan catatan itu.
 
 ### Cara memilih URL
 
@@ -45,16 +45,26 @@ Scan pertama dijalankan 6 Desember 2026 ke `data/asli.db` putaran 1 (tidak di-co
 | Label per situs (label terberat di antara halamannya) | 11 `hampir_pasti`, 8 `perlu_dicek`, 66 `aman`, 65 `tidak_bisa_dicek` |
 | Label per halaman | 75 `hampir_pasti`, 56 `perlu_dicek`, 1.232 `aman`, 231 `tidak_bisa_dicek` |
 | Penyebab URL masukan tidak bisa dicek (65) | 17 ditolak 403 untuk semua persona, 16 domain tidak ditemukan di DNS, 6 galat koneksi, 6 timeout, 3 dilarang `robots.txt`, 3 Googlebot ditolak sementara browser diterima, sisanya galat server atau isi yang tidak bisa dibandingkan |
-| Precision per situs | menunggu verifikasi manusia |
+| Precision per situs | 14 dari 19 situs yang ditandai berisi judol (74%) |
+| Precision per halaman | 86 dari 131 halaman (66%): `hampir_pasti` 75 dari 75, `perlu_dicek` 11 dari 56 |
+| Yang memverifikasi | Claude atas permintaan ketua tim; belum dikonfirmasi manusia |
 | Recall | tidak diukur: situs yang tidak ditandai belum diperiksa manusia |
 | Kata kunci vs model, per baris teks | belum diukur: belum ada baris berlabel |
 
 ### Alarm palsu
 
-Menunggu verifikasi manusia.
+Semua alarm palsu berlabel `perlu_dicek` dengan skor 30 dari satu tanda: elemen tersembunyi dengan minimal 3 link ke situs lain. Tidak ada alarm palsu di label `hampir_pasti`.
 
 | Host (disamarkan) | Skor | Penyebab | Tindakan |
 | --- | --- | --- | --- |
+| A (`.go.id`) | 30, 20 halaman | menu navigasi tersembunyi berisi link ke situs pemerintah lain | lihat usulan di bawah |
+| B (`.go.id`) | 30, 1 halaman | menu aplikasi resmi yang tersembunyi (toko aplikasi, situs pemerintah) | lihat usulan di bawah |
+| C (`.go.id`) | 30, 2 halaman | menu tersembunyi berisi link media sosial | lihat usulan di bawah |
+| D (`.go.id`) | 30, 1 halaman | pop-up pengaduan tersembunyi (WhatsApp, portal pengaduan nasional) | lihat usulan di bawah |
+| E (`.ac.id`) | 30, 19 halaman | menu tersembunyi berisi link SharePoint dan Google Drive | lihat usulan di bawah |
+| F (`.ac.id`) | 30, 2 halaman | link spam tersembunyi ke situs acak yang tidak berbau judol; situs ini tetap disusupi, dan halaman lain di situs yang sama berisi link judol | dihitung alarm palsu untuk judol |
+
+Aturannya belum diubah, karena mengubahnya menjelang tenggat akan menggeser hasil situs uji dan tesnya. Usulan untuk versi berikutnya: link ke `.go.id`, `.sch.id`, dan media sosial tidak dihitung sebagai link luar. Link ke `.ac.id` sebaiknya tetap dihitung, karena satu temuan benar justru berupa teks slot tersembunyi yang menautkan ke jurnal `.ac.id` lain.
 
 ### Kandidat yang lolos
 

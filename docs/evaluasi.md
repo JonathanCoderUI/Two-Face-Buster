@@ -15,13 +15,13 @@ Precision 100% dan recall 100%. Halaman bertrik terdiri dari lima jenis (`cloak-
 
 ## Situs asli
 
-**Belum diukur.** Belum ada hasil scan yang dilabeli manusia.
+Scan pertama dijalankan 6 Desember 2026 ke `data/asli.db` putaran 1 (tidak di-commit). Skor dan label dari detektor sudah ada, tetapi verifikasi manusia belum, jadi precision belum bisa dihitung.
 
 ### Cara memilih URL
 
 - 150 URL disiapkan Penjelajah: 50 dicurigai dari hasil pencarian dan 100 dianggap bersih. Keduanya dugaan, bukan label.
 - Sampel bersifat nasional, dipilih lewat pencarian, dan tidak seimbang. Hasilnya tidak bisa dipakai untuk memperkirakan berapa banyak situs lembaga yang disusupi.
-- Daftar itu berisi halaman depan. Halaman judol sering ada di path dalam, sehingga situs yang disusupi bisa tampak bersih.
+- Daftar itu berisi halaman depan. Crawler menambah paling banyak 20 halaman per situs dari `sitemap.xml` dan link internal, tetapi halaman judol di luar itu tetap bisa terlewat, sehingga situs yang disusupi bisa tampak bersih.
 
 ### Cara memberi label
 
@@ -40,21 +40,25 @@ Precision 100% dan recall 100%. Halaman bertrik terdiri dari lima jenis (`cloak-
 
 | Ukuran | Nilai |
 | --- | --- |
-| URL dipindai | belum diukur |
-| URL tidak bisa dicek | belum diukur |
-| Precision dan recall per URL | belum diukur |
-| Kata kunci vs model, per baris teks | belum diukur |
+| Situs dipindai | 150 situs dari 150 URL masukan; crawler ikut membuka 1.594 halaman di 205 host |
+| Lama scan | sekitar 8,5 menit (batch 10 situs lalu 140 situs), jeda 1 detik per domain |
+| Label per situs (label terberat di antara halamannya) | 11 `hampir_pasti`, 8 `perlu_dicek`, 66 `aman`, 65 `tidak_bisa_dicek` |
+| Label per halaman | 75 `hampir_pasti`, 56 `perlu_dicek`, 1.232 `aman`, 231 `tidak_bisa_dicek` |
+| Penyebab URL masukan tidak bisa dicek (65) | 17 ditolak 403 untuk semua persona, 16 domain tidak ditemukan di DNS, 6 galat koneksi, 6 timeout, 3 dilarang `robots.txt`, 3 Googlebot ditolak sementara browser diterima, sisanya galat server atau isi yang tidak bisa dibandingkan |
+| Precision per situs | menunggu verifikasi manusia |
+| Recall | tidak diukur: situs yang tidak ditandai belum diperiksa manusia |
+| Kata kunci vs model, per baris teks | belum diukur: belum ada baris berlabel |
 
 ### Alarm palsu
 
-Belum ada data.
+Menunggu verifikasi manusia.
 
 | Host (disamarkan) | Skor | Penyebab | Tindakan |
 | --- | --- | --- | --- |
 
 ### Kandidat yang lolos
 
-Belum ada data.
+Belum diperiksa: situs yang tidak ditandai belum dibuka manusia.
 
 | Host (disamarkan) | Yang dilihat manusia | Kenapa lolos |
 | --- | --- | --- |

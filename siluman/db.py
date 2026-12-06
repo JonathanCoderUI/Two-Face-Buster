@@ -198,6 +198,9 @@ def nama_folder(url):
     """Ubah URL menjadi nama folder yang aman dipakai di folder bukti/."""
     bagian = urlsplit(url)
     mentah = (bagian.hostname or "") + bagian.path
+    # Query string ikut supaya index.php?p=a dan index.php?p=b tidak berbagi folder bukti.
+    if bagian.query != "":
+        mentah = mentah + "_" + bagian.query
     # Hanya huruf, angka, titik, dan strip yang lolos; sisanya jadi satu garis bawah.
     aman = re.sub(r"[^a-z0-9.-]+", "_", mentah.lower()).strip("_.")
     aman = aman[:PANJANG_MAKS_NAMA_FOLDER].strip("_.")

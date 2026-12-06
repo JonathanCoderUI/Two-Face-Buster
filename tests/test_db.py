@@ -170,6 +170,14 @@ def test_nama_folder_tanpa_pemisah_path_berbahaya():
     assert "?" not in nama
 
 
+def test_nama_folder_membedakan_query_string():
+    # Ditemukan di scan asli: 19 halaman index.php?p=... berbagi satu folder dan tangkapan layarnya saling menimpa.
+    bantuan = db.nama_folder("https://x.sch.id/index.php?p=help")
+    berita = db.nama_folder("https://x.sch.id/index.php?p=news")
+    assert bantuan == "x.sch.id_index.php_p_help"
+    assert bantuan != berita
+
+
 def test_nama_folder_kosong_atau_rusak():
     assert db.nama_folder("") == "tanpa_nama"
     assert db.nama_folder("bukan url") == "bukan_url"

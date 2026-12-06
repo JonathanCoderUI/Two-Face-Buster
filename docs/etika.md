@@ -33,6 +33,12 @@ Tidak ada arahan khusus.
 
 | Tanggal | Host | Kejadian | Tindakan |
 | --- | --- | --- | --- |
+| 2026-12-06 | 3 domain (disamarkan) | Googlebot ditolak 403 sementara browser diterima, kemungkinan karena situs memeriksa alamat IP Googlebot | tidak di-scan ulang dan tidak diakali; URL-nya berlabel `tidak_bisa_dicek` |
+| 2026-12-06 | 1 domain (disamarkan) | membalas 429 Too Many Requests ke Googlebot pada 16 halaman | tidak di-scan ulang |
+| 2026-12-06 | 8 domain (disamarkan) | membalas 503 ke Googlebot sementara browser diterima | tidak di-scan ulang |
+| 2026-12-06 | 22 domain (disamarkan) | menolak semua persona dengan 403 | dicatat sebagai `tidak_bisa_dicek` |
+| 2026-12-06 | 17 domain (disamarkan) | nama domain tidak ditemukan di DNS | dicatat sebagai `tidak_bisa_dicek` |
+| 2026-12-06 | 3 domain (disamarkan) | halaman dilarang `robots.txt` | tidak dikunjungi |
 
 ### Keterbatasan
 

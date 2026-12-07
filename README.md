@@ -107,9 +107,9 @@ Aturan lengkap ada di [docs/etika.md](docs/etika.md).
 | Data | Jumlah | Precision | Recall |
 | --- | --- | --- | --- |
 | Situs uji buatan sendiri | 30 halaman bertrik, 30 halaman jujur | 100% | 100% |
-| Situs asli (scan 6 Desember 2026) | 150 situs: 19 ditandai, 66 aman, 65 tidak bisa dicek | menunggu verifikasi manusia | tidak diukur |
+| Situs asli (scan 6 Desember 2026) | 150 situs: 19 ditandai, 66 aman, 65 tidak bisa dicek | 74% per situs (14 dari 19); diperiksa Claude, belum dikonfirmasi manusia | tidak diukur |
 
-Angka situs uji diukur pada 6 Desember 2026 dengan `python -m scripts.evaluasi_situs_uji`. Situs uji dibuat oleh tim sendiri, jadi angka ini tidak mewakili akurasi di situs asli. Rinciannya ada di [docs/evaluasi.md](docs/evaluasi.md).
+Angka situs uji diukur pada 6 Desember 2026 dengan `python -m scripts.evaluasi_situs_uji`. Situs uji dibuat oleh tim sendiri, jadi angka ini tidak mewakili akurasi di situs asli. Di situs asli, semua 75 halaman berlabel `hampir_pasti` berisi judol; alarm palsu hanya muncul di `perlu_dicek`, yaitu menu tersembunyi berisi banyak link ke situs pemerintah atau media sosial. Recall situs asli tidak diukur karena situs yang tidak ditandai belum diperiksa satu per satu. Rinciannya ada di [docs/evaluasi.md](docs/evaluasi.md).
 
 ## Tim dan peran
 

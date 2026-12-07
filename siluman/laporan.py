@@ -10,10 +10,10 @@ from jinja2 import Environment, FileSystemLoader
 
 from siluman import db
 
-# TODO 1: isi nama dan email resmi tim SEBELUM surat pertama dikirim.
+# Email sementara milik ketua tim sampai tim punya alamat bersama.
 TIM = {
-    "nama": "tes coy",
-    "email": "tes@gmail.com",
+    "nama": "Tim Two-Face Buster, mahasiswa Fakultas Ilmu Komputer Universitas Indonesia",
+    "email": "bagas.ramadhan.cs@gmail.com",
 }
 
 FOLDER_TEMPLATE = os.path.join(os.path.dirname(__file__), "templates")

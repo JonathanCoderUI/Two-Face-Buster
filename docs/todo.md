@@ -9,7 +9,7 @@ Daftar pekerjaan untuk setiap file di repo, disusun dari *Panduan Membangun dari
 - Daftar ini hanya berisi **apa** yang harus ada, bukan **bagaimana** caranya. Cara menulisnya urusan pemilik modul.
 - File bersama (`siluman/db.py`, `main.py`, `tests/test_pipeline.py`, `requirements.txt`) baru boleh di-merge setelah disetujui dua anggota lain.
 
-**Status per 6 Desember 2026:** semua modul sudah berisi kode dan lulus tes, termasuk halaman dari `sitemap.xml` dan link internal. Scan situs asli sudah jalan dan temuannya sudah diperiksa Claude. Yang belum: konfirmasi manusia atas pemeriksaan itu, persetujuan etika, ekspor panduan, email resmi tim, dan video.
+**Status per 6 Desember 2026:** semua modul sudah berisi kode dan lulus tes, termasuk halaman dari `sitemap.xml` dan link internal. Scan situs asli sudah jalan dan temuannya sudah diperiksa Claude. Yang belum: konfirmasi manusia atas pemeriksaan itu, ekspor panduan, dan video.
 
 | Tanggal yang tidak boleh mundur | Isi |
 | --- | --- |
@@ -70,7 +70,7 @@ Selesai kalau: alur di Panduan hlm. 37 (scan, nilai, bukti, laporan) jalan di si
 ### `docs/`
 
 - [ ] `docs/ai-prompts.md`: setiap anggota menambah satu baris untuk setiap sesi AI, di hari yang sama
-- [ ] `docs/etika.md` (pemilik: Penjelajah): aturan etika, persetujuan bertiga dengan tanggal dan nama, arahan dosen (tanggal, siapa, isi pesan), catatan kejadian selama scan
+- [x] `docs/etika.md` (pemilik: Penjelajah): aturan etika, persetujuan bertiga dengan tanggal dan nama, arahan dosen (tanggal, siapa, isi pesan), catatan kejadian selama scan
 - [ ] `docs/panduan.md`: ekspor panduan teknis versi belajar (belum diekspor; sementara berisi rujukan ke dokumen lain)
 - [x] `docs/evaluasi.md` (pemilik: Detektif, Minggu 3): catatan alarm palsu dan kandidat manual yang lolos
 
@@ -213,7 +213,7 @@ Rujukan: Panduan hlm. 12–16.
 
 - [x] **Mg 1:** templat surat versi pertama
 - [x] **Mg 3:** `buat_semua(conn, putaran)`: hanya temuan berlabel `hampir_pasti` atau `perlu_dicek` yang sudah diverifikasi `benar`, satu surat per domain di `laporan_keluar/<domain>.md`, status dicatat `draf`
-- [ ] Nama dan email resmi tim diisi sebelum surat pertama dikirim
+- [x] Nama dan email resmi tim diisi sebelum surat pertama dikirim (email sementara milik ketua tim)
 
 ### `README.md` (Minggu 4)
 

@@ -15,13 +15,13 @@
 
 ## Persetujuan tim
 
-<!-- TODO: isi tanggal dan nama ketiga anggota setelah semua membaca. -->
+Ketiga anggota sudah membaca dan menyetujui aturan di atas. Tanggal persis tiap anggota tidak tercatat; persetujuannya dikonfirmasi ketua tim pada 7 Desember 2026.
 
-| Nama | Tanggal setuju |
-| --- | --- |
-| | |
-| | |
-| | |
+| Nama | Peran | Tanggal setuju |
+| --- | --- | --- |
+| Jonathan Kana | Penjelajah | dikonfirmasi 7 Desember 2026 |
+| Bagas | Detektif | dikonfirmasi 7 Desember 2026 |
+| Yazid | Pelapor | dikonfirmasi 7 Desember 2026 |
 
 ## Arahan dosen
 

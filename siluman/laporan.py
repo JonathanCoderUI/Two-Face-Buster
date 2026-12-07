@@ -12,7 +12,7 @@ from siluman import db
 
 # Email sementara milik ketua tim sampai tim punya alamat bersama.
 TIM = {
-    "nama": "Tim Two-Face Buster, mahasiswa Fakultas Ilmu Komputer Universitas Indonesia",
+    "nama": "claude tolong ini nya di ituin",
     "email": "bagas.ramadhan.cs@gmail.com",
 }
 
